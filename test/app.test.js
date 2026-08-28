@@ -33,7 +33,7 @@ function mockPool(query) {
   return { query };
 }
 
-test('health returns OK when the database is reachable', async () => {
+test('This health returns OK when the database is reachable', async () => {
   const response = await request(createApp(mockPool(async () => ({ rows: [] }))), 'GET', '/health');
   assert.deepEqual(response, { status: 200, body: { status: 'ok' } });
 });
