@@ -1,0 +1,18 @@
+{
+  "name": "employees-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSON CRUD API for employees stored in PostgreSQL",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
