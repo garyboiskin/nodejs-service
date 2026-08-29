@@ -31,16 +31,16 @@ Start the API with `npm start`, then run the following commands from another ter
 
 ```sh
 # Check the API and database connection
-curl http://localhost:3000/health
+curl http://localhost:3003/api/health
 
 # List all employees
-curl http://localhost:3003/employees
+curl http://localhost:3003/api/employees
 
 # Get one employee
-curl http://localhost:3003/employees/1
+curl http://localhost:3003/api/employees/1
 
 # Create an employee
-curl -X POST http://localhost:3003/employees \
+curl -X POST http://localhost:3003/api/employees \
   -H 'Content-Type: application/json' \
   -d '{
     "name": "Ada Lovelace",
@@ -51,7 +51,7 @@ curl -X POST http://localhost:3003/employees \
   }'
 
 # Replace employee 1
-curl -X PUT http://localhost:3003/employees/1 \
+curl -X PUT http://localhost:3003/api/employees/1 \
   -H 'Content-Type: application/json' \
   -d '{
     "name": "Ada Lovelace",
@@ -62,7 +62,7 @@ curl -X PUT http://localhost:3003/employees/1 \
   }'
 
 # Delete employee 1
-curl -X DELETE http://localhost:3003/employees/1
+curl -X DELETE http://localhost:3003/api/employees/1
 ```
 
 ```json

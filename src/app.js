@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 
 function validateEmployee(employee) {
   const requiredFields = ['name', 'email', 'department', 'position'];
@@ -21,9 +22,10 @@ function validateEmployee(employee) {
 
 function createApp(pool) {
   const app = express();
+  app.use(cors({ origin: 'http://localhost:5173' }));
   app.use(express.json());
 
-  app.get('/health', async (request, response, next) => {
+  app.get('/api/health', async (request, response, next) => {
     try {
       await pool.query('SELECT 1');
       response.json({ status: 'ok' });
@@ -32,7 +34,7 @@ function createApp(pool) {
     }
   });
 
-  app.get('/employees', async (request, response, next) => {
+  app.get('/api/employees', async (request, response, next) => {
     try {
       const result = await pool.query('SELECT id, name, email, department, position, salary FROM employees ORDER BY id');
       response.json(result.rows);
@@ -41,7 +43,7 @@ function createApp(pool) {
     }
   });
 
-  app.get('/employees/:id', async (request, response, next) => {
+  app.get('/api/employees/:id', async (request, response, next) => {
     try {
       const result = await pool.query(
         'SELECT id, name, email, department, position, salary FROM employees WHERE id = $1',
@@ -56,7 +58,7 @@ function createApp(pool) {
     }
   });
 
-  app.post('/employees', async (request, response, next) => {
+  app.post('/api/employees', async (request, response, next) => {
     const validationError = validateEmployee(request.body);
     if (validationError) {
       return response.status(400).json({ error: validationError });
@@ -76,7 +78,7 @@ function createApp(pool) {
     }
   });
 
-  app.put('/employees/:id', async (request, response, next) => {
+  app.put('/api/employees/:id', async (request, response, next) => {
     const validationError = validateEmployee(request.body);
     if (validationError) {
       return response.status(400).json({ error: validationError });
@@ -100,7 +102,7 @@ function createApp(pool) {
     }
   });
 
-  app.delete('/employees/:id', async (request, response, next) => {
+  app.delete('/api/employees/:id', async (request, response, next) => {
     try {
       const result = await pool.query('DELETE FROM employees WHERE id = $1 RETURNING id', [request.params.id]);
       if (result.rowCount === 0) {
