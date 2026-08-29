@@ -18,6 +18,10 @@ npm start
 | --- | --- | --- |
 | GET | `/health` | Check database connectivity |
 | GET | `/employees` | List employees |
+| GET | `/employees/employeewithmaxsalary` | Fetch an employee with the highest salary |
+| GET | `/employees/employeewithminsalary` | Fetch an employee with the lowest salary |
+| GET | `/employees/maxsalary` | Fetch the highest salary |
+| GET | `/employees/minsalary` | Fetch the lowest salary |
 | GET | `/employees/:id` | Fetch an employee |
 | POST | `/employees` | Create an employee |
 | PUT | `/employees/:id` | Replace an employee |
@@ -38,6 +42,18 @@ curl http://localhost:3003/api/employees
 
 # Get one employee
 curl http://localhost:3003/api/employees/1
+
+# Get an employee with the highest salary
+curl http://localhost:3003/api/employees/employeewithmaxsalary
+
+# Get an employee with the lowest salary
+curl http://localhost:3003/api/employees/employeewithminsalary
+
+# Get the highest salary
+curl http://localhost:3003/api/employees/maxsalary
+
+# Get the lowest salary
+curl http://localhost:3003/api/employees/minsalary
 
 # Create an employee
 curl -X POST http://localhost:3003/api/employees \

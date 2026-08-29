@@ -43,6 +43,46 @@ test('lists employees', async () => {
   assert.deepEqual(response, { status: 200, body: [employee] });
 });
 
+test('gets the employee with the maximum salary', async () => {
+  let sql;
+  const response = await request(createApp(mockPool(async (query) => {
+    sql = query;
+    return { rows: [employee] };
+  })), 'GET', '/api/employees/employeewithmaxsalary');
+  assert.match(sql, /MAX\(salary\)/);
+  assert.deepEqual(response, { status: 200, body: employee });
+});
+
+test('gets the employee with the minimum salary', async () => {
+  let sql;
+  const response = await request(createApp(mockPool(async (query) => {
+    sql = query;
+    return { rows: [employee] };
+  })), 'GET', '/api/employees/employeewithminsalary');
+  assert.match(sql, /MIN\(salary\)/);
+  assert.deepEqual(response, { status: 200, body: employee });
+});
+
+test('gets the maximum salary', async () => {
+  let sql;
+  const response = await request(createApp(mockPool(async (query) => {
+    sql = query;
+    return { rows: [{ max_salary: '125000.00' }] };
+  })), 'GET', '/api/employees/maxsalary');
+  assert.match(sql, /MAX\(salary\) AS max_salary/);
+  assert.deepEqual(response, { status: 200, body: { max_salary: '125000.00' } });
+});
+
+test('gets the minimum salary', async () => {
+  let sql;
+  const response = await request(createApp(mockPool(async (query) => {
+    sql = query;
+    return { rows: [{ min_salary: '85000.00' }] };
+  })), 'GET', '/api/employees/minsalary');
+  assert.match(sql, /MIN\(salary\) AS min_salary/);
+  assert.deepEqual(response, { status: 200, body: { min_salary: '85000.00' } });
+});
+
 test('gets an employee and returns 404 when absent', async () => {
   const found = await request(createApp(mockPool(async () => ({ rowCount: 1, rows: [employee] }))), 'GET', '/api/employees/1');
   const missing = await request(createApp(mockPool(async () => ({ rowCount: 0, rows: [] }))), 'GET', '/api/employees/2');

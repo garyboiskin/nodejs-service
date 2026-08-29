@@ -43,6 +43,42 @@ function createApp(pool) {
     }
   });
 
+  app.get('/api/employees/employeewithmaxsalary', async (request, response, next) => {
+    try {
+      const result = await pool.query('SELECT * FROM employees WHERE salary = (SELECT MAX(salary) FROM employees)');
+      response.json(result.rows[0]);
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  app.get('/api/employees/employeewithminsalary', async (request, response, next) => {
+    try {
+      const result = await pool.query('SELECT * FROM employees WHERE salary = (SELECT MIN(salary) FROM employees)');
+      response.json(result.rows[0]);
+    } catch (error) {
+      next(error);
+    }
+  });
+  
+  app.get('/api/employees/maxsalary', async (request, response, next) => {
+    try {
+      const result = await pool.query('SELECT MAX(salary) AS max_salary FROM employees');
+      response.json(result.rows[0]);
+    } catch (error) {
+      next(error);
+    }
+  });
+  app.get('/api/employees/minsalary', async (request, response, next) => {
+    try {
+      const result = await pool.query('SELECT MIN(salary) AS min_salary FROM employees');
+      response.json(result.rows[0]);
+    } catch (error) {
+      next(error);
+    }
+  });
+
+
   app.get('/api/employees/:id', async (request, response, next) => {
     try {
       const result = await pool.query(
